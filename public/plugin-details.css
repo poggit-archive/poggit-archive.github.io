@@ -37,9 +37,7 @@
 .detail-version-menu time { grid-column: 1; color: var(--muted); font-size: 10px; }
 .version-menu-downloads { grid-column: 2; grid-row: 1 / 3; font-size: 10px; }
 .version-menu-api { grid-column: 1 / -1; grid-row: 3; color: var(--muted); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
-.version-menu-api[aria-busy="true"] { min-height: 15px; color: transparent; }
 .detail-version-menu a[aria-current="page"] time, .detail-version-menu a[aria-current="page"] .version-menu-api { color: var(--inverse-muted); }
-.detail-version-menu a[aria-current="page"] .version-menu-api[aria-busy="true"] { color: transparent; }
 .detail-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.5; }
 .detail-tabs a { flex: 0 0 auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 0; background: var(--soft); }
 .detail-tabs span { margin-left: 4px; color: var(--muted); }

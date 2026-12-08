@@ -272,7 +272,6 @@
     const entries = [...picker.querySelectorAll(".detail-version-menu a")].map((link) => {
       let line = link.querySelector(".version-menu-api");
       if (!line) { line = document.createElement("span"); line.className = "version-menu-api"; link.append(line); }
-      line.classList.add("skeleton-block");
       line.removeAttribute("title");
       line.setAttribute("aria-busy", "true");
       line.textContent = "Loading API…";
@@ -293,7 +292,7 @@
     } catch {
       for (const { line } of entries) { line.textContent = "API unavailable"; line.title = "API metadata could not load. Open the version page to view its recorded APIs."; }
     } finally {
-      for (const { line } of entries) { line.classList.remove("skeleton-block"); line.removeAttribute("aria-busy"); }
+      for (const { line } of entries) line.removeAttribute("aria-busy");
       versionApisLoading = false;
     }
   }
