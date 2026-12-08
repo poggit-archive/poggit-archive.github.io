@@ -17,6 +17,20 @@ Each of the **1,450 plugin projects** has a page under `/plugins/<project-id>-<n
 
 Version menus on both catalog and detail pages show the captured compatible API ranges below the submission date. Single APIs, multiple ranges and prerelease API names remain intact; missing metadata is labeled `API not recorded`. The detail menu loads a small, compressed same-origin API index when opened, with a plain-text loading message and an unavailable state if loading fails. Reopening retries a failed request; version links remain usable throughout. Without JavaScript, the selected release's compatible APIs remain available in its sidebar. This avoids duplicating API markup across more than 56,000 static menu entries while preserving the 950 MiB site budget.
 
+### Snapshot badges
+
+The archive provides static SVG replacements for Poggit release badges. Each URL uses the project ID and slug so projects with the same name remain distinct:
+
+```markdown
+[![State](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/state.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+[![API](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/api.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+[![Downloads](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/downloads.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+[![Total downloads](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/downloads-total.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+[![Archived build](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/build.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+```
+
+State, API and downloads show the project's latest captured release; total downloads sum its captured releases. The archived build badge shows the build number attached to that captured release. It does not report a CI pass/fail result; Poggit-CI results were not preserved. Badge values come from the **14 October 2026 snapshot**, are not live Poggit counters, and include that date in each SVG's accessible title.
+
 For example: [MultiWorld](https://poggit-archive.github.io/plugins/420-multiworld/) and [MultiWorld 2.1.1](https://poggit-archive.github.io/plugins/420-multiworld/12098/).
 
 Username links open an exact author filter, such as `/?author=CzechPMDevs`, using the repository owners recorded in the captured releases. These links can be shared or reloaded. Plugin icons and titles open details for the selected version; changing the version updates both links.
