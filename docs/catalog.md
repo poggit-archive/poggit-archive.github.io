@@ -20,6 +20,8 @@ The archive provides static SVG replacements for Poggit release badges. Each URL
 [![Archived build](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/build.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
 ```
 
+Badge routes are generated for projects whose preserved documents contain a Poggit badge reference. This keeps the static export within its 950 MiB size budget; projects without a captured badge reference do not get generated badge URLs.
+
 State, API and downloads show the project's latest captured release; total downloads sum its captured releases. The archived build badge shows the build number attached to that captured release. It does not report a CI pass/fail result; Poggit-CI results were not preserved. Badge values come from the **14 October 2026 snapshot**, are not live Poggit counters, and include that date in each SVG's accessible title.
 
 For example: [MultiWorld](https://poggit-archive.github.io/plugins/420-multiworld/) and [MultiWorld 2.1.1](https://poggit-archive.github.io/plugins/420-multiworld/12098/).

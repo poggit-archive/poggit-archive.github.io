@@ -4,8 +4,17 @@ const badgeKinds = ["state", "api", "downloads", "downloads-total", "build"];
 const catalog = getCatalog();
 const snapshotDate = catalog.pointer.snapshot_id.slice(0, 10);
 
+function hasPoggitBadgeReference(project) {
+  return project.releases.some((release) => {
+    const documents = catalog.details.records[String(release.id)]?.documents || {};
+    return Object.values(documents).some((document) =>
+      /(?:https?:)?\/\/(?:poggit\.pmmp\.io|poggit\.jdcraft\.net)\/(?:shield\.[a-z.]+|ci\.shield)\//i.test(String(document?.content || "")),
+    );
+  });
+}
+
 export function getStaticPaths() {
-  return [...catalog.projects.values()].flatMap((project) =>
+  return [...catalog.projects.values()].filter(hasPoggitBadgeReference).flatMap((project) =>
     badgeKinds.map((kind) => ({
       params: { project: `${project.id}-${slug(project.latest.name)}`, kind },
       props: { project, kind },
